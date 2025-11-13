@@ -1,50 +1,30 @@
-# TP-Link TL-WR840N v6.20 Firmware Analysis
+# TP-Link TL-WR840N(KR) v6.20 Firmware Analysis
 
-This project contains tools and scripts for analyzing the firmware of the TP-Link TL-WR840N(KR) v6.20 router.
+This project is dedicated to the security analysis and reverse engineering of the firmware for the TP-Link TL-WR840N(KR) v6.20 wireless router.
 
-## Project Structure
+## Target Device Information
 
-- `/firmware`: Contains the router firmware binary.
-- `/analysis_output`: Default directory for firmware extraction and analysis tool output.
-- `/scripts`: Contains custom Python scripts for analysis (e.g., `RDID.py`).
-- `/hardware`: Contains hardware-related projects, such as Arduino sketches for interacting with the device (e.g., `JEDE_ID`, `REMS`).
-- `/third_party_tools`: Contains external analysis tools like `emba` and `AFLplusplus`.
-- `/reference_docs`: Contains datasheets and other reference documentation.
-- `.gitignore`: Specifies that the large directories above (firmware, tools, output, docs) are ignored by Git.
+- **Model:** TP-Link TL-WR840N(KR)
+- **Hardware Version:** 6.20
+- **Firmware Version:** 0.9.1 4.19 v0001.0 Build 250402 Rel.52452n
 
-## Setup
+## Repository Structure
 
-### 1. Firmware
+This repository is organized into several directories to separate different parts of the analysis process. Below is an overview of the main directories. More detailed information can be found in the `README.md` file within each directory.
 
-- The firmware binary is not included in this repository.
-- You should download it from the official TP-Link website and place it in the `/firmware` directory.
-
-### 2. Analysis Tools
-
-This project relies on external tools like `emba` and `AFLplusplus`. Clone them into the `/third_party_tools` directory.
-
-```bash
-# Navigate to the tools directory
-cd third_party_tools
-
-# Clone the required tools
-git clone https://github.com/e-m-b-a/emba.git
-git clone https://github.com/AFLplusplus/AFLplusplus.git
+```
+.
+├── hardware/
+├── scripts/
+├── analysis_output/
+├── firmware/
+├── reference_docs/
+└── third_party_tools/
 ```
 
-### 3. Python Environment
-
-A Python virtual environment is recommended.
-
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-# pip install -r requirements.txt # You may need to create this file based on script dependencies
-```
-
-## Usage
-
-1.  Place the firmware binary in the `/firmware` directory.
-2.  Use tools like `binwalk` to extract the firmware contents into the `/analysis_output` directory.
-3.  Run the scripts in the `/scripts` directory for specific analysis tasks.
-4.  Use the projects in `/hardware` for any hardware-level interaction.
+- **`hardware/`**: Contains code for direct hardware interaction, such as reading flash memory chips.
+- **`scripts/`**: Includes various scripts used for automating analysis tasks.
+- **`analysis_output/`**: Stores artifacts generated from analysis tools (e.g., extracted filesystems, logs). This directory is ignored by Git.
+- **`firmware/`**: Intended for storing firmware binaries. This directory is ignored by Git.
+- **`reference_docs/`**: Contains datasheets, manuals, and other reference materials. This directory is ignored by Git.
+- **`third_party_tools/`**: Holds third-party tools used for the analysis. This directory is ignored by Git.
