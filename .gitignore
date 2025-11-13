@@ -1,0 +1,25 @@
+# Python virtual environment
+/venv/
+/__pycache__/
+*.pyc
+
+# IDE and editor configuration
+/.vscode/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Large tool repositories (consider using git submodules or a setup script)
+/third_party_tools/
+
+# Firmware binaries, extracted files, and temporary analysis artifacts
+/firmware/
+/analysis_output/
+
+# Datasheets and documentation (reference material)
+/reference_docs/
+
+# Firmware binaries and extracted folders
+*.bin
+*.bin.extracted/
